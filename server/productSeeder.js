@@ -1,6 +1,11 @@
+/*
+ * Product seeder. Used to import initial starting data into MongoDB. 
+ * Once ran this script will not need to be ran again unless to repopulate data. 
+ */ 
+
 require('dotenv').config();
 const mongoose = require('mongoose');
-const ProductModel = require('./models/product');
+const ProductModel = require('./models/product.model');
 
 
 // Convert inventoryList to products objects

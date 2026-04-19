@@ -2,7 +2,8 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
-// const routes = require('./routes/product.routes');
+const routes = require('./routes/product.route');
+// const product = require('./models/product.model');
 const app = express();
 
 
@@ -17,6 +18,8 @@ mongoose.connect(process.env.MONGO_URI)
         console.error('Error connecting to MongoDB: ', err.message);
     });
 
+
+app.use('/api/allProducts', routes);
 
 // Test connection
 app.listen(3000, () => console.log('Server running on port 3000'));

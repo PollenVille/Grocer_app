@@ -2,111 +2,107 @@
 //  Temp until data base is implemented
 console.log('app.js loaded')
 
-const inventoryList = ["Spinach", "Radishes", "Broccoli", "Peas", "Cranberries", "Broccoli",
-    "Potatoes", "Cucumbers", "Radishes", "Cranberries", "Peaches", "Zucchini",
-    "Potatoes", "Cranberries", "Cantaloupe", "Beets", "Cauliflower", "Cranberries",
-    "Peas", "Zucchini", "Peas", "Onions", "Potatoes", "Cauliflower", "Spinach",
-    "Radishes", "Onions", "Zucchini", "Cranberries", "Peaches", "Yams", "Zucchini",
-    "Apples", "Cucumbers", "Broccoli", "Cranberries", "Beets", "Peas", "Cauliflower",
-    "Potatoes", "Cauliflower", "Celery", "Cranberries", "Limes", "Cranberries",
-    "Broccoli", "Spinach", "Broccoli", "Garlic", "Cauliflower", "Pumpkins", "Celery",
-    "Peas", "Potatoes", "Yams", "Zucchini", "Cranberries", "Cantaloupe", "Zucchini",
-    "Pumpkins", "Cauliflower", "Yams", "Pears", "Peaches", "Apples", "Zucchini",
-    "Cranberries", "Zucchini", "Garlic", "Broccoli", "Garlic", "Onions", "Spinach",
-    "Cucumbers", "Cucumbers", "Garlic", "Spinach", "Peaches", "Cucumbers", "Broccoli",
-    "Zucchini", "Peas", "Celery", "Cucumbers", "Celery", "Yams", "Garlic", "Cucumbers",
-    "Peas", "Beets", "Yams", "Peas", "Apples", "Peaches", "Garlic", "Celery",
-    "Garlic", "Cucumbers", "Garlic", "Apples", "Celery", "Zucchini", "Cucumbers", "Onions"];
+/**async searchItem
+ * fetch (searchedItem)
+ * if not null 
+ * return text
+ * else
+ * return null (error)
+ */
 
+async function searchItem(searchedItem){
+    searched = await fetch(`http://localhost:3000/api/allProducts/search?name=${searchedItem}`);
 
-// Tranfer the data until a map with item quantity.
-// create new map
-// loop through list and increment count
-// check if null
-// if null, assign to zero
-// if not null,
-
-const inventory = new Map();
-
-for (let i = 0; i < inventoryList.length; i++){
-    let item = inventoryList[i];
-    // Add item to map
-    // Check item for value
-    // If inventoryList.get(item) != null
-    // increase count by 1
-    // else inventoryList.get(item)  = 0
-    // inventoryList.get(item) + 1
-    inventory.set(item, (inventory.get(item) || 0) + 1);
-    console.log(item);
-    
-}
-
-console.log(inventory.size);
-
-// Search fuction
-// function to search the map for the item
-// if found return value
-// else null
-
-function searchItem(searchedItem) {
-    console.log(searchedItem);
-    if (inventory.has(searchedItem)) {
-        return { name: searchedItem, quantity: inventory.get(searchedItem) };
+    if (!searched) {
+        return null;
+    } else {
+        return await searched.json();
     }
-    return null;
 }
+
+/**
+ * Reimplement cart
+ * total must update with item
+ * item count can not exceed quantity
+ */
 
 
 const cart = new Map();
 
-function addToCart(item) {
-    cart.set(item, (cart.get(item) || 0) + 1);
+function addToCart(item, price, maxQuantity) {
+    /**inlcude price, maxQuantity 
+     * currentQuantity = 0
+     * if currentQuantity > maxQuantity (maxQuantity = result.quantity)
+     * alert user of quantity
+     * return
+     * else
+     * quantity + 1
+    */
+    
+    // get current item count in cart else assign 0
+    const currentQuantity = cart.get(item)?.quantity || 0;
+
+    if (currentQuantity >= maxQuantity) {
+        alert(`Max quantity reached`);
+        return
+    } else {
+        cart.set(item, {
+            quantity: currentQuantity + 1,
+            price: price
+        });
+    }
+
 }
 
 
 function renderCart() {
+// Render cart with updated totals and counts
+
     const cartItems = document.getElementById("items");
     const cartTotal = document.getElementById("total");
 
     cartItems.innerHTML = '';
+    let total = 0;
 
-    cart.forEach((quantity, name) => {
+    cart.forEach((item, name) => {
+        
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
         cartItems.innerHTML += `
-        <li>${name} - ${quantity}</li>`;
+        <li>${name} - ${item.quantity}</li>
+        <li>${itemTotal}<li>`;
     });
-
-    cartTotal.textContent = '$0.00';
+    cartTotal.textContent = `${total}`;
 
 }
-
-
 
 function renderItemCard(result) {
     productGrid.innerHTML = `
         <div class="product-card">
             <p class="product-name">${result.name}</p>
             <p class="product-quantity">${result.quantity}</p>
+            <p class-"product-part">${result.price}</p>
             <button id="addCart-btn">Add to cart</button>
         </div>  
         `;
 }
 
-
-function runSearch(searchedItem) {
+async function runSearch(searchedItem) {
     productGrid.innerHTML = '';
     
     if (searchedItem === '') {
         return;
     }
 
-    const result = searchItem(searchedItem);
+    const result = await searchItem(searchedItem);
 
     if (result) {
         renderItemCard(result);
      
         const addToCartBtn = document.getElementById("addCart-btn");
         addToCartBtn.addEventListener('click', () => {
-                addToCart(result.name);
+                addToCart(result.name, result.price, result.quantity);
                 renderCart();
             });
 
@@ -114,6 +110,7 @@ function runSearch(searchedItem) {
         productGrid.innerHTML = `<p>No results found.</p>`;
     }
 }
+
 
 
 // link html to js
