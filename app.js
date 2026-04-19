@@ -26,15 +26,6 @@ const inventoryList = ["Spinach", "Radishes", "Broccoli", "Peas", "Cranberries",
 // if null, assign to zero
 // if not null,
 
-// for (let i = 0; i < inventoryList.length(); i++){
-//     let item = inventoryList[i];
-
-//     inventory.set(item, if (inventoryList.get(item) > 0) {
-//     inventoryList.get(item) + 1
-// } else {
-//     return 0
-// })
-// }
 const inventory = new Map();
 
 for (let i = 0; i < inventoryList.length; i++){
@@ -51,13 +42,6 @@ for (let i = 0; i < inventoryList.length; i++){
 }
 
 console.log(inventory.size);
-
-// if (inventoryList.get(item) > 0) {
-//     return inventoryList.get(item) + 1
-// } else {
-//     return 0
-// }
-
 
 // Search fuction
 // function to search the map for the item
@@ -108,9 +92,6 @@ function renderItemCard(result) {
 }
 
 
-
-
-
 function runSearch(searchedItem) {
     productGrid.innerHTML = '';
     
@@ -122,24 +103,7 @@ function runSearch(searchedItem) {
 
     if (result) {
         renderItemCard(result);
-        // const addToCartBtn = document.getElementById('addCart-btn');
-        // addToCartBtn.addEventListener('click', () => {
-        //     let itemQuantity = result.quantity;
-        //     if (itemQuantity > 0) {
-        //         cart.set(searchedItem, (cart.get(searchedItem) || 0) + 1);
-        //         result.quantity - 1;
-        //         renderCart();
-        //         productGrid.innerHTML = `
-        // <div class="product-card">
-        //     <p class="product-name">${result.name}</p>
-        //     <p class="product-quantity">${result.quantity}</p>
-        //     <button id="addCart-btn">Add to cart</button>
-        // </div>`;
-        //     } else {
-
-        //     }
-            
-        // })
+     
         const addToCartBtn = document.getElementById("addCart-btn");
         addToCartBtn.addEventListener('click', () => {
                 addToCart(result.name);
@@ -162,13 +126,3 @@ searchBtn.addEventListener('click', () => {
     runSearch(searchInput.value);
 });
 
-
-// implement cart
-
-
-
-
-
-// Adding event listener to get a reaction from inputs
-
-// });
