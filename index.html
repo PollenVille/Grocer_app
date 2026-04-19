@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corner Grocer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <input
+        type="search"
+        id="fsearch"
+        name="fsearch"
+        placeholder="Search..."
+      />
+      <button id="fsearch-btn">Search</button>
+    </header>
+
+    <section>
+      <div id="productGrid"></div>
+
+      <div id="cart">
+        <h2>Cart</h2>
+
+        <ul id="items"></ul>
+
+        <button id="total">$0.00</button>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+<!-- <div class="product-card">
+  <p class="product-name">${result.name}</p>
+  <p class="product-count">${result.count}</p>
+</div> -->

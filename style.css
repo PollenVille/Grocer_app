@@ -1,0 +1,107 @@
+/* Remove global padding and margin*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*Search Bar*/
+header {
+    display: flex;
+    background-color: #fff;
+    padding: 16px 24px;
+    border-bottom: 1px solid #ddd;
+    gap: 8px;
+}
+
+#fsearch {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#fsearch:focus {
+    /* TODO: Needs to remove border color when focused*/
+    border-color: rgb(128, 9, 0);
+}
+
+#fsearch-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Page layout*/
+section {
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+
+/*Render Card*/
+#productGrid {
+    flex: 1;
+    padding: 24px;
+}
+
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    width: 200px;
+    text-align: center;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.product-quantity {
+    font-size: 14PX;
+    margin-bottom: 12px;
+}
+
+.product-card button {
+    padding: 8px 16px;
+    width: 100%;
+    cursor: pointer;
+    background-color: #ddd;
+    border: none;
+    border-radius: 6px;
+}
+
+
+/* Render Cart */
+#cart {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    width: 280px;
+    border-left: 1px solid #ddd;
+}
+
+#cart h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+#items {
+    flex: 1;
+    list-style: none;
+}
+
+#items li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+
+    font-size: 15px;
+    padding: 8px 0;
+}
